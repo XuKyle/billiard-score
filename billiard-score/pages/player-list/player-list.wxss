@@ -1,0 +1,55 @@
+.small-button {
+  height: 60rpx;
+  padding: 0 24rpx;
+  font-size: 24rpx;
+}
+
+.player-card {
+  padding: 24rpx 28rpx;
+}
+
+.actions {
+  margin-left: 16rpx;
+}
+
+.tiny-button {
+  height: 56rpx;
+  margin-top: 8rpx;
+  padding: 0 20rpx;
+  font-size: 22rpx;
+}
+
+.modal-mask {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--mask);
+}
+
+.modal {
+  box-sizing: border-box;
+  width: 640rpx;
+  padding: 32rpx;
+  border-radius: 20rpx;
+  background: var(--bg-card);
+}
+
+.modal-actions {
+  display: flex;
+  margin-top: 16rpx;
+}
+
+.modal-actions .half {
+  width: calc(50% - 12rpx);
+  margin-right: 24rpx;
+}
+
+.modal-actions .half:last-child {
+  margin-right: 0;
+}

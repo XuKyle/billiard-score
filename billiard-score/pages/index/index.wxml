@@ -1,0 +1,73 @@
+<view class="page theme-{{theme}}">
+  <view class="hero">
+    <text class="eyebrow">BILLIARDS LOG</text>
+    <text class="hero-title">台球记分</text>
+    <text class="hero-subtitle">记录每一场黑8，算清每一笔账</text>
+  </view>
+
+  <view wx:if="{{needPlayers || needVenues}}" class="notice">
+    <text wx:if="{{needPlayers}}">请先添加至少两名球友。</text>
+    <text wx:if="{{needVenues}}">请先添加常用球厅。</text>
+  </view>
+
+  <view class="card stats-card">
+    <view class="row between">
+      <view class="stat-item">
+        <text class="stat-value">{{stats.sessions}}</text>
+        <text class="stat-label">本月场次</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{stats.winRate}}%</text>
+        <text class="stat-label">本月胜率</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">¥{{stats.spend}}</text>
+        <text class="stat-label">本月支出</text>
+      </view>
+    </view>
+  </view>
+
+  <button class="btn-accent btn-block main-action" bindtap="goNew">记一场</button>
+
+  <view wx:if="{{ongoing}}" class="card ongoing-card" bindtap="goScore" data-id="{{ongoing.id}}">
+    <view class="row between">
+      <view class="column">
+        <text class="card-title">继续未完成的场次</text>
+        <text class="card-subtitle">{{ongoing.text}}</text>
+      </view>
+      <text class="primary small">去计分 ›</text>
+    </view>
+  </view>
+
+  <view class="row between section-head">
+    <text class="section-title">最近场次</text>
+    <text class="primary small" bindtap="goTab" data-url="/pages/history/history">全部 ›</text>
+  </view>
+
+  <view wx:if="{{recent.length === 0}}" class="empty">
+    <text>还没有记录，点“记一场”开始吧。</text>
+  </view>
+
+  <view wx:for="{{recent}}" wx:key="id" class="card session-card" bindtap="goDetail" data-id="{{item.id}}">
+    <view class="row between">
+      <view class="column grow">
+        <view class="row between">
+          <text class="card-title">{{item.dateText}}</text>
+          <text class="{{item.statusClass}}">{{item.statusText}}</text>
+        </view>
+        <text class="card-subtitle">{{item.venue}} · 对手 {{item.opponent}}</text>
+      </view>
+      <view class="column right">
+        <text class="score">{{item.scoreText}}</text>
+        <text class="muted small">{{item.amountText}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="quick-grid">
+    <button class="btn-ghost" bindtap="goPlayers">球友管理</button>
+    <button class="btn-ghost" bindtap="goVenues">球厅管理</button>
+    <button class="btn-ghost" bindtap="goTab" data-url="/pages/stats/stats">查看统计</button>
+    <button class="btn-ghost" bindtap="goTab" data-url="/pages/profile/profile">我的</button>
+  </view>
+</view>

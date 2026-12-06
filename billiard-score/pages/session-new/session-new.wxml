@@ -1,0 +1,125 @@
+<view class="page theme-{{theme}}">
+  <view class="card">
+    <view class="card-title">基本信息</view>
+    <view class="card-subtitle">默认左侧为本人，对手在右侧选择。</view>
+
+    <view class="field">
+      <text class="field-label">日期</text>
+      <picker mode="date" value="{{date}}" bindchange="onDateChange">
+        <view class="field-value picker-value">
+          <text>{{date}}</text>
+          <text class="arrow">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="field-row">
+      <view class="field half">
+        <text class="field-label">开始时间</text>
+        <picker mode="time" value="{{startTime}}" bindchange="onStartChange">
+          <view class="field-value picker-value">
+            <text>{{startTime}}</text>
+            <text class="arrow">›</text>
+          </view>
+        </picker>
+      </view>
+      <view class="field half">
+        <text class="field-label">结束时间</text>
+        <picker mode="time" value="{{endTime}}" bindchange="onEndChange">
+          <view class="field-value picker-value">
+            <text>{{endTime}}</text>
+            <text class="arrow">›</text>
+          </view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="notice small">{{durationText}}</view>
+
+    <view class="field">
+      <text class="field-label">球厅</text>
+      <picker mode="selector" range="{{venueNames}}" value="{{venueIndex}}" bindchange="onVenueChange">
+        <view class="field-value picker-value">
+          <text>{{venueNames[venueIndex] || '请选择球厅'}}</text>
+          <text class="arrow">›</text>
+        </view>
+      </picker>
+      <text wx:if="{{rateHint}}" class="rate-hint">{{rateHint}}</text>
+      <button class="link-button" bindtap="openVenueModal">+ 新建球厅</button>
+    </view>
+
+    <view class="field">
+      <text class="field-label">桌号（选填）</text>
+      <input class="field-input" value="{{tableNo}}" placeholder="例如 8 号桌" bindinput="onTableNoInput" />
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">对战双方</view>
+
+    <view class="field">
+      <text class="field-label">我</text>
+      <picker mode="selector" range="{{playerNames}}" value="{{playerAIndex}}" bindchange="onPlayerAChange">
+        <view class="field-value picker-value">
+          <text>{{playerNames[playerAIndex] || '请选择球友'}}</text>
+          <text class="arrow">›</text>
+        </view>
+      </picker>
+      <button class="link-button" data-target="A" bindtap="openPlayerModal">+ 新建球友</button>
+    </view>
+
+    <view class="field">
+      <text class="field-label">对手</text>
+      <picker mode="selector" range="{{playerNames}}" value="{{playerBIndex}}" bindchange="onPlayerBChange">
+        <view class="field-value picker-value">
+          <text>{{playerNames[playerBIndex] || '请选择球友'}}</text>
+          <text class="arrow">›</text>
+        </view>
+      </picker>
+      <button class="link-button" data-target="B" bindtap="openPlayerModal">+ 新建球友</button>
+    </view>
+
+    <view class="field">
+      <text class="field-label">备注（选填）</text>
+      <input class="field-input" value="{{note}}" placeholder="例如：练习/让球" bindinput="onNoteInput" />
+    </view>
+  </view>
+
+  <button class="btn-accent btn-block" bindtap="submit">创建场次并开始计分</button>
+
+  <view wx:if="{{showPlayerModal}}" class="modal-mask">
+    <view class="modal">
+      <view class="card-title">新建球友</view>
+      <view class="field">
+        <text class="field-label">姓名</text>
+        <input class="field-input" value="{{newPlayerName}}" placeholder="输入球友姓名" bindinput="onNewPlayerNameInput" focus="{{true}}" />
+      </view>
+      <view class="modal-actions">
+        <button class="btn-ghost half" bindtap="closePlayerModal">取消</button>
+        <button class="btn-primary half" bindtap="confirmPlayer">保存</button>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{showVenueModal}}" class="modal-mask">
+    <view class="modal">
+      <view class="card-title">新建球厅</view>
+      <view class="field">
+        <text class="field-label">名称</text>
+        <input class="field-input" value="{{newVenueName}}" placeholder="输入球厅名称" bindinput="onNewVenueNameInput" focus="{{true}}" />
+      </view>
+      <view class="field">
+        <text class="field-label">台费单价（元/小时）</text>
+        <input class="field-input" type="digit" value="{{newVenueRate}}" placeholder="例如 30" bindinput="onNewVenueRateInput" />
+      </view>
+      <view class="field">
+        <text class="field-label">地址（选填）</text>
+        <input class="field-input" value="{{newVenueAddress}}" placeholder="输入地址" bindinput="onNewVenueAddressInput" />
+      </view>
+      <view class="modal-actions">
+        <button class="btn-ghost half" bindtap="closeVenueModal">取消</button>
+        <button class="btn-primary half" bindtap="confirmVenue">保存</button>
+      </view>
+    </view>
+  </view>
+</view>

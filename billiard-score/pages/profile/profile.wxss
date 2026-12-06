@@ -1,0 +1,110 @@
+.profile-card {
+  display: flex;
+  align-items: center;
+  padding: 36rpx 32rpx;
+  border-color: var(--border-strong);
+  background: var(--bg-card);
+  box-shadow: 0 16rpx 40rpx var(--shadow);
+}
+
+.profile-card .card-title {
+  color: var(--text);
+}
+
+.profile-card .card-subtitle {
+  color: var(--text-muted);
+}
+
+.avatar {
+  display: flex;
+  width: 104rpx;
+  height: 104rpx;
+  margin-right: 24rpx;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--bg-page);
+  font-size: 42rpx;
+  font-weight: 500;
+}
+
+.summary-grid {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 18rpx;
+}
+
+.summary-item {
+  width: 50%;
+  padding: 18rpx 0;
+  box-sizing: border-box;
+}
+
+.summary-value {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 500;
+  color: var(--gold);
+}
+
+.summary-label {
+  display: block;
+  margin-top: 8rpx;
+  color: var(--text-muted);
+  font-size: 22rpx;
+}
+
+.theme-card {
+  padding: 24rpx 28rpx 28rpx;
+}
+
+.theme-card .menu-row {
+  border-bottom: none;
+  padding: 0 0 20rpx;
+}
+
+.theme-options {
+  display: flex;
+}
+
+.theme-options .theme-option + .theme-option {
+  margin-left: 16rpx;
+}
+
+.theme-option {
+  flex: 1;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2rpx solid var(--border);
+  border-radius: 14rpx;
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  font-size: 24rpx;
+}
+
+.theme-option.active {
+  border-color: var(--accent);
+  background: var(--bg-card-strong);
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.menu-card {
+  padding: 8rpx 28rpx;
+}
+
+.menu-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 88rpx;
+  padding: 22rpx 0;
+  border-bottom: 2rpx solid var(--border);
+}
+
+.menu-row:last-child {
+  border-bottom: none;
+}

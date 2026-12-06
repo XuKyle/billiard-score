@@ -1,0 +1,136 @@
+.score-card {
+  padding: 36rpx 24rpx 40rpx;
+  border-color: var(--border-strong);
+  background: var(--bg-card);
+  box-shadow: 0 18rpx 44rpx var(--shadow-strong);
+}
+
+.eyebrow-light {
+  color: var(--accent);
+}
+
+.score-meta {
+  color: var(--text-muted);
+}
+
+.score-title {
+  margin-top: 12rpx;
+  color: var(--text);
+}
+
+.score-line {
+  display: flex;
+  align-items: center;
+  margin-top: 28rpx;
+}
+
+.player-block {
+  flex: 1;
+  padding: 32rpx 8rpx;
+  text-align: center;
+  border-radius: 20rpx;
+  background: var(--accent-wash);
+  transition: background-color 150ms ease;
+}
+
+.player-block:active {
+  background: var(--accent-wash-active);
+}
+
+.player-name {
+  display: block;
+  font-size: 26rpx;
+  color: var(--text-muted);
+}
+
+.big-score {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 84rpx;
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--gold);
+}
+
+.tap-hint {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 21rpx;
+  color: var(--text-muted);
+}
+
+.score-separator {
+  padding: 0 14rpx;
+  font-size: 52rpx;
+  color: var(--accent-soft);
+}
+
+.game-row {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 2rpx solid var(--border);
+}
+
+.game-item:last-child .game-row {
+  border-bottom: none;
+}
+
+.game-actions {
+  display: flex;
+  padding: 0 0 18rpx;
+}
+
+.game-actions .game-action + .game-action {
+  margin-left: 16rpx;
+}
+
+.game-action {
+  flex: 1;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2rpx solid var(--border);
+  border-radius: 12rpx;
+  background: var(--bg-subtle);
+  color: var(--accent-soft);
+  font-size: 23rpx;
+}
+
+.game-action.danger {
+  color: var(--danger-text);
+}
+
+.game-seq {
+  width: 110rpx;
+  color: var(--text-muted);
+  font-size: 24rpx;
+}
+
+.game-winner {
+  flex: 1;
+  font-size: 28rpx;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.game-loser {
+  margin-right: 12rpx;
+  color: var(--text-muted);
+  font-size: 22rpx;
+}
+
+.action-row {
+  display: flex;
+  margin-top: 8rpx;
+}
+
+.action-row .half {
+  width: calc(50% - 12rpx);
+  margin-right: 24rpx;
+}
+
+.action-row .half:last-child {
+  margin-right: 0;
+}

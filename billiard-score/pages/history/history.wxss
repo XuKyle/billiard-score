@@ -1,0 +1,116 @@
+.tabs {
+  display: flex;
+  margin-bottom: 24rpx;
+  padding: 6rpx;
+  border-radius: 18rpx;
+  background: var(--bg-subtle);
+}
+
+.tab {
+  flex: 1;
+  height: 76rpx;
+  margin: 0;
+  border: none;
+  border-radius: 14rpx;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 26rpx;
+}
+
+.tab.active {
+  background: var(--bg-card-strong);
+  color: var(--accent);
+}
+
+.calendar-card {
+  padding: 28rpx;
+}
+
+.month-bar {
+  margin-bottom: 22rpx;
+}
+
+.month-button {
+  width: 72rpx;
+  height: 72rpx;
+  padding: 0;
+  border-radius: 16rpx;
+  background: var(--bg-card-strong);
+  color: var(--text);
+  font-size: 38rpx;
+}
+
+.week-row {
+  display: flex;
+  margin-bottom: 10rpx;
+}
+
+.week-day {
+  width: 14.285%;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 22rpx;
+}
+
+.day-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.day-cell-wrap {
+  width: 14.285%;
+  padding: 5rpx;
+  box-sizing: border-box;
+}
+
+.day-cell {
+  position: relative;
+  display: flex;
+  height: 76rpx;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14rpx;
+  font-size: 26rpx;
+  color: var(--text);
+}
+
+.day-cell.blank {
+  background: transparent;
+}
+
+.day-cell.selected {
+  background: var(--accent);
+  color: var(--bg-page);
+}
+
+.record-dot {
+  position: absolute;
+  bottom: 10rpx;
+  width: 8rpx;
+  height: 8rpx;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.day-cell.selected .record-dot {
+  background: var(--bg-page);
+}
+
+.selected-bar {
+  margin-top: 18rpx;
+  padding-top: 18rpx;
+  border-top: 2rpx solid var(--border);
+}
+
+.section-head {
+  margin: 16rpx 4rpx 18rpx;
+}
+
+.session-card {
+  padding: 26rpx 28rpx;
+}
+
+.right {
+  align-items: flex-end;
+  margin-left: 20rpx;
+}

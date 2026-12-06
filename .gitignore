@@ -1,0 +1,15 @@
+# 依赖
+node_modules/
+miniprogram_npm/
+
+# WorkBuddy 本地项目数据（应用卡、会话记忆等）
+.workbuddy/
+*.genie
+
+# 设计草稿（已弃用的图标方案，体积较大）
+icons/
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini

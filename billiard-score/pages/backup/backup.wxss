@@ -1,0 +1,32 @@
+.small-button {
+  height: 68rpx;
+  margin-top: 16rpx;
+  font-size: 24rpx;
+}
+
+.backup-text {
+  box-sizing: border-box;
+  width: 100%;
+  height: 240rpx;
+  margin-top: 20rpx;
+  padding: 20rpx;
+  border: 2rpx solid var(--border);
+  border-radius: 12rpx;
+  background: var(--bg-subtle);
+  font-size: 22rpx;
+  line-height: 1.5;
+}
+
+.button-row {
+  display: flex;
+  margin-top: 8rpx;
+}
+
+.button-row .half {
+  width: calc(50% - 12rpx);
+  margin-right: 24rpx;
+}
+
+.button-row .half:last-child {
+  margin-right: 0;
+}

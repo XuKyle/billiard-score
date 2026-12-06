@@ -1,0 +1,36 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/session-new/session-new",
+    "pages/score/score",
+    "pages/bill/bill",
+    "pages/session-detail/session-detail",
+    "pages/history/history",
+    "pages/stats/stats",
+    "pages/profile/profile",
+    "pages/player-list/player-list",
+    "pages/venue-list/venue-list",
+    "pages/backup/backup"
+  ],
+  "window": {
+    "navigationBarTitleText": "台球记分",
+    "navigationBarBackgroundColor": "#0B1F1A",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#0B1F1A",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#A7C4B6",
+    "selectedColor": "#34D399",
+    "backgroundColor": "#12352C",
+    "borderStyle": "black",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "首页" },
+      { "pagePath": "pages/history/history", "text": "历史" },
+      { "pagePath": "pages/stats/stats", "text": "统计" },
+      { "pagePath": "pages/profile/profile", "text": "我的" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

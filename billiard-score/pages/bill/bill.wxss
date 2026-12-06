@@ -1,0 +1,47 @@
+.rate-hint {
+  display: block;
+  margin-top: 8rpx;
+  color: var(--text-muted);
+  font-size: 22rpx;
+}
+
+.item-row {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 2rpx solid var(--border);
+}
+
+.remove-button {
+  height: 56rpx;
+  padding: 0 20rpx;
+  background: var(--danger-bg);
+  color: var(--danger-text);
+  font-size: 24rpx;
+}
+
+.add-item {
+  display: flex;
+  align-items: center;
+  margin-top: 24rpx;
+}
+
+.item-name {
+  flex: 1;
+  margin-right: 16rpx;
+}
+
+.item-amount {
+  width: 160rpx;
+  margin-right: 16rpx;
+}
+
+.add-button {
+  width: 120rpx;
+  height: 80rpx;
+  padding: 0;
+}
+
+.summary {
+  padding: 20rpx 0;
+}

@@ -1,0 +1,80 @@
+.hero {
+  margin: 8rpx 0 32rpx;
+}
+
+.hero-title {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 56rpx;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 1rpx;
+  color: var(--text);
+}
+
+.hero-subtitle {
+  display: block;
+  margin-top: 12rpx;
+  color: var(--text-muted);
+  font-size: 26rpx;
+}
+
+.stats-card {
+  padding: 36rpx 20rpx;
+  border-color: var(--border-strong);
+  background: var(--bg-card-strong);
+  box-shadow: 0 16rpx 40rpx var(--shadow-strong);
+}
+
+.stat-item {
+  flex: 1;
+  text-align: center;
+}
+
+.stat-value {
+  display: block;
+  font-size: 42rpx;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--text-strong);
+}
+
+.stat-label {
+  display: block;
+  margin-top: 10rpx;
+  color: var(--text-muted);
+  font-size: 22rpx;
+}
+
+.main-action {
+  margin-bottom: 24rpx;
+}
+
+.ongoing-card {
+  border-color: var(--accent);
+  background: var(--bg-subtle);
+}
+
+.section-head {
+  margin: 16rpx 4rpx 18rpx;
+}
+
+.session-card {
+  padding: 26rpx 28rpx;
+}
+
+.right {
+  align-items: flex-end;
+  margin-left: 20rpx;
+}
+
+.quick-grid {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 12rpx -8rpx 0;
+}
+
+.quick-grid button {
+  width: calc(50% - 16rpx);
+  margin: 8rpx;
+}

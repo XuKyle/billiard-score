@@ -1,0 +1,69 @@
+<view class="page theme-{{theme}}">
+  <view class="range-tabs">
+    <button wx:for="{{ranges}}" wx:key="key" class="{{rangeKey === item.key ? 'range-tab active' : 'range-tab'}}" data-key="{{item.key}}" bindtap="changeRange">{{item.name}}</button>
+  </view>
+
+  <view wx:if="{{!hasData}}" class="empty">
+    <text>该时间段还没有记录。</text>
+  </view>
+
+  <block wx:if="{{hasData}}">
+    <view class="card">
+      <view class="card-title">概览</view>
+      <view class="summary-grid">
+        <view class="summary-item">
+          <text class="summary-value">{{stats.sessions}}</text>
+          <text class="summary-label">场次</text>
+        </view>
+        <view class="summary-item">
+          <text class="summary-value">{{stats.hours}}</text>
+          <text class="summary-label">时长（小时）</text>
+        </view>
+        <view class="summary-item">
+          <text class="summary-value">¥{{stats.spend}}</text>
+          <text class="summary-label">支出</text>
+        </view>
+        <view class="summary-item">
+          <text class="summary-value">{{stats.winRate}}%</text>
+          <text class="summary-label">我的胜率</text>
+        </view>
+      </view>
+      <view class="card-subtitle">共记录 {{stats.totalGames}} 局，我的胜场 {{stats.wins}}。</view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">月度趋势</view>
+      <view wx:for="{{monthly}}" wx:key="key" class="trend-row">
+        <text class="trend-month">{{item.key}}</text>
+        <view class="trend-track">
+          <view class="trend-bar" style="width: {{item.barWidth}}%"></view>
+        </view>
+        <text class="trend-value">{{item.count}}场 ¥{{item.spend}}</text>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">球友对比</view>
+      <view wx:if="{{stats.opponents.length === 0}}" class="empty small">暂无对手数据</view>
+      <view wx:for="{{stats.opponents}}" wx:key="id" class="row between list-row">
+        <view class="column">
+          <text class="strong">{{item.name}}</text>
+          <text class="muted small">{{item.count}} 次交手 · 我胜 {{item.wins}} 场</text>
+        </view>
+        <text class="primary strong">{{item.rate}}%</text>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">球厅消费</view>
+      <view wx:if="{{stats.venues.length === 0}}" class="empty small">暂无球厅数据</view>
+      <view wx:for="{{stats.venues}}" wx:key="id" class="row between list-row">
+        <view class="column">
+          <text class="strong">{{item.name}}</text>
+          <text class="muted small">{{item.count}} 次</text>
+        </view>
+        <text class="money">¥{{item.spend}}</text>
+      </view>
+    </view>
+  </block>
+</view>

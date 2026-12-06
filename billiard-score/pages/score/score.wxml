@@ -1,0 +1,51 @@
+<view class="page theme-{{theme}}" wx:if="{{session}}">
+  <view class="card score-card">
+    <view class="row between">
+      <text class="eyebrow eyebrow-light">LIVE SCORE</text>
+      <text class="small score-meta">共 {{games.length}} 局</text>
+    </view>
+    <view class="card-title score-title">当前比分</view>
+    <view class="score-line">
+      <view class="player-block" bindtap="recordWin" data-id="{{session.playerAId}}">
+        <text class="player-name">{{playerAName}}（我）</text>
+        <text class="big-score">{{scoreA}}</text>
+        <text class="tap-hint">点击记一局胜利</text>
+      </view>
+      <view class="score-separator">:</view>
+      <view class="player-block" bindtap="recordWin" data-id="{{session.playerBId}}">
+        <text class="player-name">{{playerBName}}</text>
+        <text class="big-score">{{scoreB}}</text>
+        <text class="tap-hint">点击记一局胜利</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="row between">
+      <text class="card-title">逐局记录</text>
+      <text class="muted small">共 {{games.length}} 局</text>
+    </view>
+
+    <view wx:if="{{games.length === 0}}" class="empty">
+      <text>还没有记录。点击上方任意一方，记下第一局。</text>
+    </view>
+
+    <view wx:for="{{games}}" wx:key="id" class="game-item">
+      <view class="game-row" bindtap="toggleEdit" data-id="{{item.id}}">
+        <text class="game-seq">第{{item.seq}}局</text>
+        <text class="game-winner">{{item.winnerName}} 胜</text>
+        <text class="game-loser">负：{{item.loserName}}</text>
+        <text class="arrow">{{editingGameId === item.id ? '⌃' : '›'}}</text>
+      </view>
+      <view wx:if="{{editingGameId === item.id}}" class="game-actions">
+        <view class="game-action" data-id="{{item.id}}" bindtap="reassignGame">改判为 {{item.loserName}} 胜</view>
+        <view class="game-action danger" data-id="{{item.id}}" bindtap="deleteGame">删除本局</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="action-row">
+    <button class="btn-ghost half" bindtap="undoLast">撤销上一局</button>
+    <button class="btn-accent half" bindtap="finish">{{hasBill ? '查看账单' : '结束计分并记账'}}</button>
+  </view>
+</view>

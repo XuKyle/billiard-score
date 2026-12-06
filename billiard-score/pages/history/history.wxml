@@ -1,0 +1,62 @@
+<view class="page theme-{{theme}}">
+  <view class="tabs">
+    <button class="{{mode === 'list' ? 'tab active' : 'tab'}}" data-mode="list" bindtap="switchMode">列表</button>
+    <button class="{{mode === 'calendar' ? 'tab active' : 'tab'}}" data-mode="calendar" bindtap="switchMode">日历</button>
+  </view>
+
+  <view wx:if="{{mode === 'calendar'}}" class="card calendar-card">
+    <view class="row between month-bar">
+      <button class="month-button" bindtap="prevMonth">‹</button>
+      <text class="strong">{{monthText}}</text>
+      <button class="month-button" bindtap="nextMonth">›</button>
+    </view>
+
+    <view class="week-row">
+      <text wx:for="{{weekdays}}" wx:key="*this" class="week-day">{{item}}</text>
+    </view>
+
+    <view class="day-grid">
+      <view wx:for="{{calendarDays}}" wx:key="key" class="day-cell-wrap">
+        <view wx:if="{{item.blank}}" class="day-cell blank"></view>
+        <view wx:else class="day-cell {{item.selected ? 'selected' : ''}} {{item.hasRecord ? 'has-record' : ''}}" data-date="{{item.dateText}}" bindtap="selectDay">
+          <text>{{item.day}}</text>
+          <view wx:if="{{item.hasRecord}}" class="record-dot"></view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{selectedDate}}" class="row between selected-bar">
+      <text class="small muted">已筛选：{{selectedDate}}</text>
+      <text class="small primary" bindtap="clearDate">清除筛选</text>
+    </view>
+  </view>
+
+  <view class="row between section-head">
+    <text class="section-title">场次记录</text>
+    <text class="primary small" bindtap="goNew">+ 记一场</text>
+  </view>
+
+  <view wx:if="{{!hasRecords}}" class="empty">
+    <text>还没有打球记录。</text>
+  </view>
+
+  <view wx:elif="{{sessions.length === 0}}" class="empty">
+    <text>该时间段没有记录。</text>
+  </view>
+
+  <view wx:for="{{sessions}}" wx:key="id" class="card session-card" bindtap="goDetail" data-id="{{item.id}}">
+    <view class="row between">
+      <view class="column grow">
+        <view class="row between">
+          <text class="card-title">{{item.dateText}}</text>
+          <text class="{{item.statusClass}}">{{item.statusText}}</text>
+        </view>
+        <text class="card-subtitle">{{item.venue}} · 对手 {{item.opponent}}</text>
+      </view>
+      <view class="column right">
+        <text class="score">{{item.scoreText}}</text>
+        <text class="muted small">{{item.amountText}}</text>
+      </view>
+    </view>
+  </view>
+</view>

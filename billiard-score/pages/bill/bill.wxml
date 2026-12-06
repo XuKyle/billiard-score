@@ -1,0 +1,66 @@
+<view class="page theme-{{theme}}" wx:if="{{session}}">
+  <view class="card">
+    <view class="card-title">台费</view>
+    <view class="card-subtitle">{{venueName}} · {{durationText}}</view>
+    <view wx:if="{{rateHint}}" class="rate-hint">{{rateHint}}</view>
+    <view wx:if="{{feeDetail}}" class="rate-hint">{{feeDetail}}</view>
+
+    <view class="field">
+      <text class="field-label">台费金额（元）</text>
+      <input class="field-input" type="digit" value="{{tableFee}}" bindinput="onTableFeeInput" />
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">其他消费</view>
+
+    <view wx:for="{{items}}" wx:key="id" class="item-row">
+      <view class="column grow">
+        <text class="strong">{{item.name}}</text>
+        <text class="muted small">¥{{item.amount}}</text>
+      </view>
+      <button class="remove-button" data-index="{{index}}" bindtap="removeItem">删除</button>
+    </view>
+
+    <view wx:if="{{items.length === 0}}" class="empty small">暂无其他消费</view>
+
+    <view class="add-item">
+      <input class="field-input item-name" value="{{newItemName}}" placeholder="名称，如饮料" bindinput="onNewItemNameInput" />
+      <input class="field-input item-amount" type="digit" value="{{newItemAmount}}" placeholder="金额" bindinput="onNewItemAmountInput" />
+      <button class="btn-secondary add-button" bindtap="addItem">添加</button>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">AA分摊</view>
+    <view class="card-subtitle">总额由两人平均分摊，除不尽时差额由付款人承担。</view>
+
+    <view class="field">
+      <text class="field-label">谁付的钱</text>
+      <picker mode="selector" range="{{payerNames}}" value="{{payerIndex}}" bindchange="onPayerChange">
+        <view class="field-value picker-value">
+          <text>{{payerNames[payerIndex]}}</text>
+          <text class="arrow">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="summary">
+      <view class="row between">
+        <text class="muted small">账单总额</text>
+        <text class="money">¥{{total}}</text>
+      </view>
+      <view class="divider"></view>
+      <view class="row between">
+        <text>{{playerAName}}（我）应付</text>
+        <text class="strong">¥{{dueA}}</text>
+      </view>
+      <view class="row between">
+        <text>{{playerBName}} 应付</text>
+        <text class="strong">¥{{dueB}}</text>
+      </view>
+    </view>
+  </view>
+
+  <button class="btn-accent btn-block" bindtap="save">{{isEdit ? '更新账单' : '保存账单并完成场次'}}</button>
+</view>

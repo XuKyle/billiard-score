@@ -1,0 +1,96 @@
+.range-tabs {
+  display: flex;
+  margin-bottom: 24rpx;
+  padding: 6rpx;
+  border-radius: 18rpx;
+  background: var(--bg-subtle);
+}
+
+.range-tab {
+  flex: 1;
+  height: 76rpx;
+  margin-right: 8rpx;
+  border: none;
+  border-radius: 14rpx;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 26rpx;
+}
+
+.range-tab:last-child {
+  margin-right: 0;
+}
+
+.range-tab.active {
+  background: var(--bg-card-strong);
+  color: var(--accent);
+}
+
+.summary-grid {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 20rpx 0 8rpx;
+}
+
+.summary-item {
+  width: 50%;
+  padding: 18rpx 0;
+  box-sizing: border-box;
+}
+
+.summary-value {
+  display: block;
+  font-size: 42rpx;
+  font-weight: 500;
+  color: var(--gold);
+}
+
+.summary-label {
+  display: block;
+  margin-top: 8rpx;
+  color: var(--text-muted);
+  font-size: 22rpx;
+}
+
+.trend-row {
+  display: flex;
+  align-items: center;
+  margin: 20rpx 0;
+}
+
+.trend-month {
+  width: 130rpx;
+  color: var(--text-muted);
+  font-size: 22rpx;
+}
+
+.trend-track {
+  flex: 1;
+  height: 22rpx;
+  margin: 0 16rpx;
+  border-radius: 11rpx;
+  background: var(--bg-card-strong);
+  overflow: hidden;
+}
+
+.trend-bar {
+  height: 22rpx;
+  border-radius: 11rpx;
+  background: var(--accent);
+}
+
+.trend-value {
+  width: 180rpx;
+  text-align: right;
+  color: var(--text-muted);
+  font-size: 22rpx;
+}
+
+.list-row {
+  padding: 20rpx 0;
+  border-bottom: 2rpx solid var(--border);
+}
+
+.list-row:last-child {
+  border-bottom: none;
+}

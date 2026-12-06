@@ -1,0 +1,108 @@
+<view class="page theme-{{theme}}">
+  <view class="card">
+    <view class="row between">
+      <view class="column">
+        <text class="card-title">球厅管理</text>
+        <text class="card-subtitle">共 {{venues.length}} 家球厅</text>
+      </view>
+      <button class="btn-secondary small-button" bindtap="openAdd">+ 新增</button>
+    </view>
+  </view>
+
+  <view wx:if="{{venues.length === 0}}" class="empty">
+    <text>还没有球厅，先添加常去的球厅吧。</text>
+  </view>
+
+  <view wx:for="{{venues}}" wx:key="id" class="card venue-card">
+    <view class="row between">
+      <view class="column grow">
+        <text class="card-title">{{item.name}}</text>
+        <text wx:if="{{item.address}}" class="card-subtitle">{{item.address}}</text>
+        <text class="small primary rate-text">{{item.rateText}}</text>
+      </view>
+      <view class="column actions">
+        <button class="btn-ghost tiny-button" data-id="{{item.id}}" bindtap="openEdit">编辑</button>
+        <button class="btn-danger tiny-button" data-id="{{item.id}}" data-name="{{item.name}}" bindtap="remove">删除</button>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{showModal}}" class="modal-mask">
+    <view class="modal">
+      <view class="card-title">{{editingId ? '编辑球厅' : '新增球厅'}}</view>
+
+      <view class="field">
+        <text class="field-label">名称</text>
+        <input class="field-input" value="{{formName}}" placeholder="输入球厅名称" bindinput="onNameInput" focus="{{true}}" />
+      </view>
+
+      <view class="field">
+        <text class="field-label">计费方式</text>
+        <view class="mode-tabs">
+          <view class="mode-tab {{rateMode === 'uniform' ? 'active' : ''}}" data-mode="uniform" bindtap="switchRateMode">统一价</view>
+          <view class="mode-tab {{rateMode === 'weekly' ? 'active' : ''}}" data-mode="weekly" bindtap="switchRateMode">按周几</view>
+        </view>
+      </view>
+
+      <view wx:if="{{rateMode === 'uniform'}}" class="field">
+        <text class="field-label">白天台费单价（元/小时）</text>
+        <input class="field-input" type="digit" value="{{formRate}}" placeholder="例如 30" bindinput="onRateInput" />
+      </view>
+
+      <view wx:else class="field">
+        <view class="row between">
+          <text class="field-label">各天台费（元/小时）</text>
+          <text class="fill-link" bindtap="fillWeekdayAll">用周一填满</text>
+        </view>
+        <view class="weekday-list">
+          <view class="weekday-row weekday-head">
+            <text class="weekday-name">星期</text>
+            <text class="col-label">{{nightEnabled ? '白天' : '单价'}}</text>
+            <text wx:if="{{nightEnabled}}" class="col-label">夜间</text>
+          </view>
+          <view wx:for="{{weekdayNames}}" wx:key="*this" class="weekday-row">
+            <text class="weekday-name">{{item}}</text>
+            <input class="weekday-input" type="digit" value="{{weekdayRates[index]}}" data-index="{{index}}" placeholder="0" bindinput="onWeekdayRateInput" />
+            <input wx:if="{{nightEnabled}}" class="weekday-input" type="digit" value="{{nightRates[index]}}" data-index="{{index}}" placeholder="0" bindinput="onNightWeekdayRateInput" />
+          </view>
+        </view>
+      </view>
+
+      <view class="field night-field" bindtap="toggleNight">
+        <view class="row between">
+          <view class="column grow">
+            <text class="night-label">白天 / 夜间不同价</text>
+            <text class="night-hint">上面的价格算白天，夜间单独定价</text>
+          </view>
+          <view class="switch {{nightEnabled ? 'on' : ''}}">
+            <view class="switch-knob"></view>
+          </view>
+        </view>
+      </view>
+
+      <view wx:if="{{nightEnabled}}" class="night-box">
+        <view class="weekday-row">
+          <text class="weekday-name">夜间起算</text>
+          <picker class="night-picker" mode="time" value="{{nightStart}}" bindchange="onNightStartChange">
+            <view class="night-value">{{nightStart}} ›</view>
+          </picker>
+        </view>
+        <view wx:if="{{rateMode === 'uniform'}}" class="weekday-row">
+          <text class="weekday-name">夜间价</text>
+          <input class="weekday-input" type="digit" value="{{nightRate}}" placeholder="元/小时，如 40" bindinput="onNightRateInput" />
+        </view>
+        <view class="night-note">{{nightStart}} 起到次日 8:00 按夜间价，跨时段自动分段计算</view>
+      </view>
+
+      <view class="field">
+        <text class="field-label">地址（选填）</text>
+        <input class="field-input" value="{{formAddress}}" placeholder="输入地址" bindinput="onAddressInput" />
+      </view>
+
+      <view class="modal-actions">
+        <button class="btn-ghost half" bindtap="closeModal">取消</button>
+        <button class="btn-primary half" bindtap="save">保存</button>
+      </view>
+    </view>
+  </view>
+</view>
