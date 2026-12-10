@@ -13,7 +13,7 @@
   border: 2rpx solid var(--border);
   border-radius: 12rpx;
   background: var(--bg-subtle);
-  font-size: 22rpx;
+  font-size: 24rpx;
   line-height: 1.5;
 }
 

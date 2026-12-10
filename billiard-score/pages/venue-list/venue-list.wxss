@@ -21,7 +21,7 @@
   height: 56rpx;
   margin-top: 8rpx;
   padding: 0 20rpx;
-  font-size: 22rpx;
+  font-size: 24rpx;
 }
 
 .modal-mask {
@@ -83,7 +83,7 @@
 .mode-tab.active {
   background: var(--bg-card-strong);
   color: var(--accent);
-  font-weight: 500;
+  font-weight: 700;
 }
 
 .fill-link {
@@ -114,14 +114,14 @@
 
 .weekday-head .weekday-name {
   color: var(--text-muted);
-  font-size: 22rpx;
+  font-size: 24rpx;
 }
 
 .col-label {
   flex: 1;
   padding-right: 8rpx;
   color: var(--text-muted);
-  font-size: 22rpx;
+  font-size: 24rpx;
   text-align: right;
 }
 
@@ -154,7 +154,7 @@
 .night-hint {
   margin-top: 6rpx;
   color: var(--text-muted);
-  font-size: 22rpx;
+  font-size: 24rpx;
   line-height: 1.5;
 }
 
@@ -180,7 +180,7 @@
 .night-note {
   padding: 0 20rpx 20rpx;
   color: var(--text-muted);
-  font-size: 22rpx;
+  font-size: 24rpx;
   line-height: 1.6;
 }
 

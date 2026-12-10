@@ -13,7 +13,7 @@
 
 .share-kicker {
   color: var(--accent-soft);
-  font-size: 20rpx;
+  font-size: 24rpx;
   letter-spacing: 3rpx;
   text-align: center;
 }
@@ -76,7 +76,7 @@
 .share-meta {
   margin-top: 12rpx;
   color: var(--text-muted);
-  font-size: 22rpx;
+  font-size: 24rpx;
   text-align: center;
 }
 
@@ -100,7 +100,7 @@
 
 .round-caption {
   color: var(--text-muted);
-  font-size: 19rpx;
+  font-size: 24rpx;
 }
 
 .round-list {
@@ -124,7 +124,7 @@
 .round-index {
   color: var(--text-muted);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 19rpx;
+  font-size: 24rpx;
 }
 
 .round-emoji {
@@ -136,7 +136,7 @@
 .share-empty {
   padding: 20rpx 0 8rpx;
   color: var(--text-muted);
-  font-size: 23rpx;
+  font-size: 24rpx;
 }
 
 .share-signature {
@@ -144,7 +144,7 @@
   margin-top: 20rpx;
   border-top: 2rpx dashed var(--border);
   color: var(--text-muted);
-  font-size: 20rpx;
+  font-size: 24rpx;
   letter-spacing: 1rpx;
   text-align: center;
 }
@@ -156,6 +156,6 @@
 .share-tip {
   padding: 20rpx 12rpx;
   color: var(--text-muted);
-  font-size: 21rpx;
+  font-size: 24rpx;
   text-align: center;
 }

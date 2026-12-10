@@ -27,7 +27,7 @@
     </view>
   </view>
 
-  <button class="btn-accent btn-block main-action" bindtap="goNew">记一场</button>
+  <button class="btn-gold btn-block main-action" bindtap="goNew">记一场</button>
 
   <view wx:if="{{ongoing}}" class="card ongoing-card" bindtap="goScore" data-id="{{ongoing.id}}">
     <view class="row between">

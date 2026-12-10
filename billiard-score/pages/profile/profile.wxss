@@ -26,7 +26,7 @@
   background: var(--gold);
   color: var(--bg-page);
   font-size: 42rpx;
-  font-weight: 500;
+  font-weight: 700;
 }
 
 .summary-grid {
@@ -44,7 +44,7 @@
 .summary-value {
   display: block;
   font-size: 40rpx;
-  font-weight: 500;
+  font-weight: 700;
   color: var(--gold);
 }
 
@@ -52,7 +52,7 @@
   display: block;
   margin-top: 8rpx;
   color: var(--text-muted);
-  font-size: 22rpx;
+  font-size: 24rpx;
 }
 
 .theme-card {
@@ -89,7 +89,7 @@
   border-color: var(--accent);
   background: var(--bg-card-strong);
   color: var(--accent);
-  font-weight: 500;
+  font-weight: 700;
 }
 
 .menu-card {

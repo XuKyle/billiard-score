@@ -16,7 +16,7 @@
   height: 56rpx;
   margin-top: 8rpx;
   padding: 0 20rpx;
-  font-size: 22rpx;
+  font-size: 24rpx;
 }
 
 .modal-mask {

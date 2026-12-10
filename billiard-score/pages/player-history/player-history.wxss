@@ -45,7 +45,7 @@
 
 .summary-kicker {
   color: var(--text-muted);
-  font-size: 23rpx;
+  font-size: 24rpx;
 }
 
 .match-count {
@@ -69,7 +69,7 @@
 .win-rate-label {
   margin-top: 2rpx;
   color: var(--text-muted);
-  font-size: 21rpx;
+  font-size: 24rpx;
 }
 
 .record-line {
@@ -96,7 +96,7 @@
 .record-label {
   margin-left: 8rpx;
   color: var(--text-muted);
-  font-size: 22rpx;
+  font-size: 24rpx;
 }
 
 .win-number {
@@ -113,7 +113,7 @@
   justify-content: space-between;
   padding-top: 20rpx;
   color: var(--text-muted);
-  font-size: 23rpx;
+  font-size: 24rpx;
 }
 
 .frame-score {
@@ -156,7 +156,7 @@
   overflow: hidden;
   margin-top: 7rpx;
   color: var(--text-muted);
-  font-size: 21rpx;
+  font-size: 24rpx;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -173,7 +173,7 @@
 .result-loss,
 .result-draw,
 .result-live {
-  font-size: 21rpx;
+  font-size: 24rpx;
   font-weight: 600;
 }
 

@@ -27,7 +27,6 @@ theme.define({
     year: 0,
     month: 0,
     monthText: '',
-    monthLabel: '',
     monthSessionCount: 0,
     monthSpendText: '¥0.00',
     monthWinRate: 0,
@@ -36,12 +35,46 @@ theme.define({
     calendarDays: [],
     selectedDate: '',
     sessions: [],
-    hasRecords: false
+    hasRecords: false,
+    showMonthPicker: false,
+    pickerYear: 0,
+    monthOptions: []
+  },
+
+  buildMonthOptions: function () {
+    const options = [];
+    for (let month = 1; month <= 12; month += 1) {
+      options.push({ key: 'm-' + month, month: month, label: month + '月', selected: false });
+    }
+    return options;
+  },
+
+  /* 标记当前年月的月份为选中，避免 WXML 里写复杂表达式
+   * yearForCheck 显式传入，避免依赖 setData 的求值顺序
+   */
+  syncMonthSelection: function (yearForCheck) {
+    const currentMonth = this.data.month;
+    const options = this.data.monthOptions;
+    const result = [];
+    for (let i = 0; i < options.length; i += 1) {
+      const item = options[i];
+      result.push({
+        key: item.key,
+        month: item.month,
+        label: item.label,
+        selected: (yearForCheck === this.data.year && item.month === currentMonth)
+      });
+    }
+    return result;
   },
 
   onLoad: function () {
     const now = new Date();
-    this.setData({ year: now.getFullYear(), month: now.getMonth() + 1 });
+    this.setData({
+      year: now.getFullYear(),
+      month: now.getMonth() + 1,
+      monthOptions: this.buildMonthOptions()
+    });
     this.refresh();
   },
 
@@ -91,7 +124,6 @@ theme.define({
 
     this.setData({
       monthText: year + '年' + month + '月',
-      monthLabel: month + '月',
       monthSessionCount: monthSessions.length,
       monthSpendText: '¥' + monthStats.spend.toFixed(2),
       monthWinRate: monthSessions.length ? Math.round(monthStats.wins * 100 / monthSessions.length) : 0,
@@ -106,18 +138,41 @@ theme.define({
     this.setData({ mode: event.currentTarget.dataset.mode });
   },
 
-  prevMonth: function () {
-    let year = this.data.year;
-    let month = this.data.month - 1;
-    if (month < 1) { month = 12; year -= 1; }
-    this.setData({ year: year, month: month, selectedDate: '' }, bound(this, this.refresh));
+  openMonthPicker: function () {
+    const pickerYear = this.data.year;
+    this.setData({
+      showMonthPicker: true,
+      pickerYear: pickerYear,
+      monthOptions: this.syncMonthSelection(pickerYear)
+    });
   },
 
-  nextMonth: function () {
-    let year = this.data.year;
-    let month = this.data.month + 1;
-    if (month > 12) { month = 1; year += 1; }
-    this.setData({ year: year, month: month, selectedDate: '' }, bound(this, this.refresh));
+  closeMonthPicker: function () {
+    this.setData({ showMonthPicker: false });
+  },
+
+  noop: function () {},
+
+  prevYear: function () {
+    this.setData({ pickerYear: this.data.pickerYear - 1 }, bound(this, this.refreshPickerSelection));
+  },
+
+  nextYear: function () {
+    this.setData({ pickerYear: this.data.pickerYear + 1 }, bound(this, this.refreshPickerSelection));
+  },
+
+  refreshPickerSelection: function () {
+    this.setData({ monthOptions: this.syncMonthSelection(this.data.pickerYear) });
+  },
+
+  pickMonth: function (event) {
+    const month = Number(event.currentTarget.dataset.month);
+    this.setData({
+      year: this.data.pickerYear,
+      month: month,
+      selectedDate: '',
+      showMonthPicker: false
+    }, bound(this, this.refresh));
   },
 
   selectDay: function (event) {

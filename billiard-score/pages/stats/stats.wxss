@@ -41,7 +41,7 @@
 .summary-value {
   display: block;
   font-size: 42rpx;
-  font-weight: 500;
+  font-weight: 700;
   color: var(--gold);
 }
 
@@ -49,7 +49,7 @@
   display: block;
   margin-top: 8rpx;
   color: var(--text-muted);
-  font-size: 22rpx;
+  font-size: 24rpx;
 }
 
 .trend-row {
@@ -61,7 +61,7 @@
 .trend-month {
   width: 130rpx;
   color: var(--text-muted);
-  font-size: 22rpx;
+  font-size: 24rpx;
 }
 
 .trend-track {
@@ -83,7 +83,7 @@
   width: 180rpx;
   text-align: right;
   color: var(--text-muted);
-  font-size: 22rpx;
+  font-size: 24rpx;
 }
 
 .list-row {

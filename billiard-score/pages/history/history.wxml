@@ -5,15 +5,9 @@
   </view>
 
   <view wx:if="{{mode === 'calendar'}}" class="card calendar-card">
-    <view class="month-heading">
-      <view class="month-labels">
-        <text class="month-label">{{monthLabel}}</text>
-        <text class="year-label">{{year}} 年</text>
-      </view>
-      <view class="month-controls">
-        <button class="month-button" bindtap="prevMonth">‹</button>
-        <button class="month-button" bindtap="nextMonth">›</button>
-      </view>
+    <view class="month-heading" bindtap="openMonthPicker">
+      <text class="month-title">{{year}}年 {{month}}月</text>
+      <text class="month-caret">▾</text>
     </view>
 
     <view class="month-summary">
@@ -78,6 +72,31 @@
       <view class="column right">
         <text class="score">{{item.scoreText}}</text>
         <text class="muted small">{{item.amountText}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{showMonthPicker}}" class="modal-mask" bindtap="closeMonthPicker">
+    <view class="modal month-modal" catchtap="noop">
+      <view class="picker-head">
+        <text class="picker-title">选择月份</text>
+        <text class="picker-close" bindtap="closeMonthPicker">✕</text>
+      </view>
+      <view class="picker-year-row">
+        <button class="year-button" bindtap="prevYear">‹</button>
+        <text class="picker-year">{{pickerYear}} 年</text>
+        <button class="year-button" bindtap="nextYear">›</button>
+      </view>
+      <view class="month-grid">
+        <view
+          wx:for="{{monthOptions}}"
+          wx:key="key"
+          class="month-cell {{item.selected ? 'selected' : ''}}"
+          data-month="{{item.month}}"
+          bindtap="pickMonth"
+        >
+          <view class="month-cell-inner">{{item.label}}</view>
+        </view>
       </view>
     </view>
   </view>

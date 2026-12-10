@@ -46,7 +46,7 @@ theme.define({
       const otherFrames = isPlayerA ? totals.scoreB : totals.scoreA;
       const opponentId = isPlayerA ? session.playerBId : session.playerAId;
       const completed = session.status === 'completed';
-      let resultText = '進行中';
+      let resultText = '进行中';
       let resultClass = 'result-live';
       if (completed) {
         framesWon += ownFrames;

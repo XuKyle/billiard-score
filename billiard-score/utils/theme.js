@@ -33,19 +33,19 @@ function applySystem(value) {
     if (wx.setNavigationBarColor) {
       wx.setNavigationBarColor({
         frontColor: light ? '#000000' : '#ffffff',
-        backgroundColor: light ? '#ffffff' : '#0B1F1A'
+        backgroundColor: light ? '#ffffff' : '#0A1814'
       });
     }
     if (wx.setBackgroundColor) {
       wx.setBackgroundColor({
-        backgroundColor: light ? '#f4f6fa' : '#0b1f1a'
+        backgroundColor: light ? '#f4f7fa' : '#0a1814'
       });
     }
     if (wx.setTabBarStyle) {
       wx.setTabBarStyle({
-        color: light ? '#475569' : '#A7C4B6',
-        selectedColor: light ? '#2563eb' : '#34D399',
-        backgroundColor: light ? '#ffffff' : '#12352C',
+        color: light ? '#52657a' : '#A8C4B8',
+        selectedColor: light ? '#2563eb' : '#3DDC97',
+        backgroundColor: light ? '#ffffff' : '#142C24',
         borderStyle: light ? 'white' : 'black'
       });
     }

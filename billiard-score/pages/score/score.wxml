@@ -51,6 +51,6 @@
 
   <view class="action-row">
     <button class="btn-ghost half" bindtap="undoLast">撤销上一局</button>
-    <button class="btn-accent half" bindtap="finish">{{hasBill ? '查看账单' : '结束计分并记账'}}</button>
+    <button class="btn-gold half" bindtap="finish">{{hasBill ? '查看账单' : '结束计分并记账'}}</button>
   </view>
 </view>

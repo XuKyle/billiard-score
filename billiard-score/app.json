@@ -16,15 +16,15 @@
   ],
   "window": {
     "navigationBarTitleText": "台球记分",
-    "navigationBarBackgroundColor": "#0B1F1A",
+    "navigationBarBackgroundColor": "#0A1814",
     "navigationBarTextStyle": "white",
-    "backgroundColor": "#0B1F1A",
+    "backgroundColor": "#0A1814",
     "backgroundTextStyle": "light"
   },
   "tabBar": {
-    "color": "#A7C4B6",
-    "selectedColor": "#34D399",
-    "backgroundColor": "#12352C",
+    "color": "#A8C4B8",
+    "selectedColor": "#3DDC97",
+    "backgroundColor": "#142C24",
     "borderStyle": "black",
     "list": [
       { "pagePath": "pages/index/index", "text": "首页" },

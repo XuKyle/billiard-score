@@ -2,7 +2,7 @@
   display: block;
   margin-top: 8rpx;
   color: var(--text-muted);
-  font-size: 22rpx;
+  font-size: 24rpx;
 }
 
 .item-row {

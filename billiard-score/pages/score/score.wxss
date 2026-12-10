@@ -27,7 +27,7 @@
 
 .score-meta {
   color: var(--text-muted);
-  font-size: 21rpx;
+  font-size: 24rpx;
 }
 
 .scoreboard {
@@ -53,7 +53,7 @@
   justify-content: space-between;
   margin: 0 6rpx 20rpx;
   color: var(--text-muted);
-  font-size: 19rpx;
+  font-size: 24rpx;
   letter-spacing: 1.4rpx;
 }
 
@@ -88,7 +88,7 @@
 .player-role {
   margin-left: 8rpx;
   color: var(--accent-soft);
-  font-size: 19rpx;
+  font-size: 24rpx;
   font-weight: 400;
 }
 
@@ -124,7 +124,7 @@
   display: block;
   margin-top: 22rpx;
   text-align: center;
-  font-size: 21rpx;
+  font-size: 24rpx;
   color: var(--text-muted);
 }
 
@@ -171,7 +171,7 @@
   border-radius: 12rpx;
   background: var(--bg-subtle);
   color: var(--accent-soft);
-  font-size: 23rpx;
+  font-size: 24rpx;
 }
 
 .game-action.danger {
@@ -181,15 +181,15 @@
 .game-seq {
   flex: 0 0 82rpx;
   color: var(--text-muted);
-  font-size: 21rpx;
+  font-size: 24rpx;
 }
 
 .game-winner {
   flex: 1;
   min-width: 0;
   overflow: hidden;
-  font-size: 23rpx;
-  font-weight: 500;
+  font-size: 24rpx;
+  font-weight: 700;
   color: var(--text);
   text-overflow: ellipsis;
 }
@@ -199,14 +199,14 @@
   text-align: right;
   color: var(--text-muted);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 21rpx;
+  font-size: 24rpx;
 }
 
 .game-duration {
   flex: 0 0 94rpx;
   text-align: right;
   color: var(--gold);
-  font-size: 21rpx;
+  font-size: 24rpx;
 }
 
 .arrow {
@@ -216,35 +216,35 @@
 }
 
 page {
-  --board-top: #244c39;
-  --board-mid: #102c21;
-  --board-bottom: #0d241b;
-  --board-edge: #58816a;
+  --board-top: #1b4a37;
+  --board-mid: #0d2820;
+  --board-bottom: #0a201a;
+  --board-edge: #2f6a52;
   --board-inner-edge: rgba(255, 255, 255, 0.08);
-  --board-highlight: rgba(255, 255, 255, 0.12);
+  --board-highlight: rgba(255, 255, 255, 0.1);
   --board-inset-shadow: rgba(0, 0, 0, 0.32);
-  --digit-top: #07100c;
-  --digit-mid: #111d17;
-  --digit-bottom: #080f0b;
-  --digit-edge: #526555;
-  --digit-lip: #07120d;
-  --digit-glow: rgba(221, 163, 66, 0.26);
+  --digit-top: #05100a;
+  --digit-mid: #101d16;
+  --digit-bottom: #060f0a;
+  --digit-edge: #3a5142;
+  --digit-lip: #05100a;
+  --digit-glow: rgba(245, 200, 106, 0.3);
 }
 
 .page.theme-light {
-  --board-top: #e0efe5;
-  --board-mid: #c9e1d1;
-  --board-bottom: #b7d3c1;
+  --board-top: #dcefe3;
+  --board-mid: #c2e0cd;
+  --board-bottom: #b4d6c1;
   --board-edge: #8cb89b;
   --board-inner-edge: rgba(255, 255, 255, 0.72);
   --board-highlight: rgba(255, 255, 255, 0.72);
-  --board-inset-shadow: rgba(30, 70, 46, 0.15);
-  --digit-top: #24362b;
-  --digit-mid: #18251d;
-  --digit-bottom: #111b15;
-  --digit-edge: #647e6c;
+  --board-inset-shadow: rgba(30, 70, 46, 0.12);
+  --digit-top: #26382c;
+  --digit-mid: #1a2a20;
+  --digit-bottom: #152219;
+  --digit-edge: #5c7565;
   --digit-lip: #a4c1ad;
-  --digit-glow: rgba(245, 200, 106, 0.18);
+  --digit-glow: rgba(245, 200, 106, 0.2);
 }
 
 .action-row {

@@ -85,7 +85,7 @@
     </view>
   </view>
 
-  <button class="btn-accent btn-block" bindtap="submit">创建场次并开始计分</button>
+  <button class="btn-gold btn-block" bindtap="submit">创建场次并开始计分</button>
 
   <view wx:if="{{showPlayerModal}}" class="modal-mask">
     <view class="modal">

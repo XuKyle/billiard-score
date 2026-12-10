@@ -115,10 +115,10 @@ check('history.clearDate 回调', () => {
   if (p.onLoad) p.onLoad.call(p, {});
   p.clearDate();
 });
-check('history.prevMonth 回调', () => {
+check('history.openMonthPicker 回调', () => {
   const wx = makeWx(); const p = loadPage('history', wx); seed(wx);
   if (p.onLoad) p.onLoad.call(p, {});
-  p.prevMonth();
+  p.openMonthPicker();
 });
 check('player-history 汇总交手战绩', () => {
   const wx = makeWx(); const s = seed(wx); const p = loadPage('player-history', wx);

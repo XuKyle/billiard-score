@@ -62,5 +62,5 @@
     </view>
   </view>
 
-  <button class="btn-accent btn-block" bindtap="save">{{isEdit ? '更新账单' : '保存账单并完成场次'}}</button>
+  <button class="btn-gold btn-block" bindtap="save">{{isEdit ? '更新账单' : '保存账单并完成场次'}}</button>
 </view>

@@ -1,24 +1,26 @@
 page {
-  --bg-page: #0b1f1a;
-  --bg-card: #12352c;
-  --bg-card-strong: #1b4638;
-  --bg-subtle: #0f2a23;
-  --border: #1f5745;
-  --border-strong: #2a6b54;
-  --text: #f3f7f4;
+  --bg-page: #0a1814;
+  --bg-card: #142c24;
+  --bg-card-strong: #1c3b30;
+  --bg-subtle: #10231d;
+  --border: #265044;
+  --border-strong: #357a63;
+  --text: #e8f2ed;
   --text-strong: #ffffff;
-  --text-muted: #a7c4b6;
-  --accent: #34d399;
+  --text-muted: #a8c4b8;
+  --accent: #3ddc97;
   --accent-soft: #6ee7b7;
   --gold: #f5c86a;
+  --info: #7dd3fc;
   --danger-text: #fca5a5;
   --danger-bg: #3a1f1f;
   --notice-bg: #3a2e14;
-  --shadow: rgba(0, 0, 0, 0.24);
-  --shadow-strong: rgba(0, 0, 0, 0.28);
+  --shadow: rgba(0, 0, 0, 0.3);
+  --shadow-strong: rgba(0, 0, 0, 0.34);
   --mask: rgba(0, 0, 0, 0.7);
-  --accent-wash: rgba(52, 211, 153, 0.1);
-  --accent-wash-active: rgba(52, 211, 153, 0.22);
+  --accent-wash: rgba(61, 220, 151, 0.1);
+  --accent-wash-active: rgba(61, 220, 151, 0.2);
+  --gold-wash: rgba(245, 200, 106, 0.14);
 
   min-height: 100%;
   background: var(--bg-page);
@@ -27,26 +29,28 @@ page {
 }
 
 .page.theme-light {
-  --bg-page: #f4f6fa;
+  --bg-page: #f4f7fa;
   --bg-card: #ffffff;
-  --bg-card-strong: #eff6ff;
-  --bg-subtle: #f1f5f9;
-  --border: #cbd5e1;
-  --border-strong: #93c5fd;
+  --bg-card-strong: #edf4ff;
+  --bg-subtle: #f0f4f8;
+  --border: #d5dee8;
+  --border-strong: #9dbfe8;
   --text: #1e293b;
   --text-strong: #0f172a;
-  --text-muted: #475569;
+  --text-muted: #52657a;
   --accent: #2563eb;
   --accent-soft: #1d4ed8;
   --gold: #b45309;
+  --info: #1d4ed8;
   --danger-text: #b91c1c;
   --danger-bg: #fef2f2;
   --notice-bg: #fffbeb;
-  --shadow: rgba(15, 23, 42, 0.08);
-  --shadow-strong: rgba(15, 23, 42, 0.12);
+  --shadow: rgba(15, 23, 42, 0.07);
+  --shadow-strong: rgba(15, 23, 42, 0.11);
   --mask: rgba(15, 23, 42, 0.45);
   --accent-wash: rgba(37, 99, 235, 0.08);
   --accent-wash-active: rgba(37, 99, 235, 0.16);
+  --gold-wash: rgba(180, 83, 9, 0.1);
 }
 
 button {
@@ -55,9 +59,12 @@ button {
   justify-content: center;
   padding: 0;
   border-radius: 16rpx;
-  font-size: 28rpx;
-  font-weight: 500;
+  font-size: 30rpx;
+  font-weight: 600;
   line-height: normal;
+}
+button::after {
+  border: none;
 }
 
 .page {
@@ -73,31 +80,30 @@ button {
   padding: 32rpx;
   margin-bottom: 24rpx;
   border: 2rpx solid var(--border);
-  border-radius: 24rpx;
+  border-radius: 22rpx;
   background: var(--bg-card);
-  box-shadow: 0 12rpx 32rpx var(--shadow);
+  box-shadow: 0 10rpx 28rpx var(--shadow);
 }
 
 .card-title {
-  font-size: 32rpx;
-  font-weight: 500;
+  font-size: 34rpx;
+  font-weight: 700;
   line-height: 1.4;
-  letter-spacing: 0.5rpx;
-  color: var(--text);
+  color: var(--text-strong);
 }
 
 .card-subtitle {
   margin-top: 10rpx;
   color: var(--text-muted);
-  font-size: 25rpx;
+  font-size: 26rpx;
   line-height: 1.6;
 }
 
 .section-title {
   margin: 8rpx 0 20rpx;
-  font-size: 30rpx;
-  font-weight: 500;
-  color: var(--text);
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--text-strong);
 }
 
 .muted {
@@ -105,15 +111,15 @@ button {
 }
 
 .small {
-  font-size: 24rpx;
+  font-size: 26rpx;
 }
 
 .tiny {
-  font-size: 22rpx;
+  font-size: 24rpx;
 }
 
 .strong {
-  font-weight: 500;
+  font-weight: 700;
 }
 
 .primary {
@@ -163,53 +169,75 @@ button {
 .btn-primary,
 .btn-secondary,
 .btn-accent,
+.btn-gold,
 .btn-danger,
 .btn-ghost {
   box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   height: 88rpx;
+  padding: 0 24rpx;
   text-align: center;
   border-radius: 16rpx;
-  font-size: 28rpx;
-  font-weight: 500;
-  transition: opacity 150ms ease, background-color 150ms ease;
+  font-size: 30rpx;
+  font-weight: 700;
+  line-height: 1;
+  transition: opacity 150ms ease, background-color 150ms ease, transform 100ms ease;
 }
 
 .btn-primary {
   background: var(--bg-card-strong);
-  color: var(--text);
+  color: var(--text-strong);
   border: 2rpx solid var(--border-strong);
 }
 
 .btn-accent {
   background: var(--accent);
-  color: var(--bg-page);
+  color: #06251b;
   border: none;
+}
+
+.page.theme-light .btn-accent {
+  color: #ffffff;
+}
+
+.btn-gold {
+  background: var(--gold);
+  color: #241804;
+  border: none;
+}
+
+.page.theme-light .btn-gold {
+  color: #ffffff;
 }
 
 .btn-secondary {
   background: var(--bg-card-strong);
   color: var(--accent-soft);
-  border: none;
+  border: 2rpx solid var(--border-strong);
 }
 
 .btn-danger {
   background: var(--danger-bg);
   color: var(--danger-text);
-  border: none;
+  border: 2rpx solid var(--danger-text);
 }
 
 .btn-ghost {
-  background: transparent;
-  color: var(--text-muted);
-  border: 2rpx solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--text);
+  border: 2rpx solid var(--border-strong);
 }
 
 .btn-primary:active,
 .btn-accent:active,
+.btn-gold:active,
 .btn-secondary:active,
 .btn-danger:active,
 .btn-ghost:active {
   opacity: 0.86;
+  transform: translateY(2rpx);
 }
 
 .btn-block {
@@ -296,14 +324,14 @@ button {
 
 .score {
   font-size: 46rpx;
-  font-weight: 500;
+  font-weight: 700;
   letter-spacing: 2rpx;
   color: var(--gold);
 }
 
 .money {
   font-size: 34rpx;
-  font-weight: 500;
+  font-weight: 700;
   color: var(--text);
 }
 
@@ -320,6 +348,6 @@ button {
 .eyebrow {
   color: var(--accent);
   font-size: 22rpx;
-  font-weight: 500;
+  font-weight: 700;
   letter-spacing: 4rpx;
 }
