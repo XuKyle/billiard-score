@@ -65,6 +65,7 @@ function check(label, fn) {
 }
 
 function seed(wx) {
+  global.wx = wx;
   const store = require(path.join(ROOT, 'utils/store.js'));
   const a = store.addPlayer('我').data;
   const b = store.addPlayer('老王').data;
@@ -76,11 +77,12 @@ function seed(wx) {
   store.addGame(s.id, a.id);
   store.addGame(s.id, b.id);
   store.addGame(s.id, a.id);
+  store.updateSession(s.id, { status: 'completed' });
   return { a, b, v, s, store };
 }
 
 console.log('=== 1. 空数据下加载每个页面 ===');
-const names = ['index', 'session-new', 'score', 'bill', 'session-detail', 'history', 'stats', 'profile', 'player-list', 'venue-list', 'backup'];
+const names = ['index', 'session-new', 'score', 'bill', 'session-detail', 'session-share', 'player-history', 'history', 'stats', 'profile', 'player-list', 'venue-list', 'backup'];
 for (const name of names) {
   check(name + ' 空数据 onLoad/onShow', () => {
     const wx = makeWx();
@@ -118,6 +120,33 @@ check('history.prevMonth 回调', () => {
   if (p.onLoad) p.onLoad.call(p, {});
   p.prevMonth();
 });
+check('player-history 汇总交手战绩', () => {
+  const wx = makeWx(); const s = seed(wx); const p = loadPage('player-history', wx);
+  p.onLoad.call(p, { id: s.a.id });
+  if (p.data.wins !== 1 || p.data.losses !== 0 || p.data.frameScoreText !== '2 : 1') {
+    throw new Error('交手汇总异常: ' + JSON.stringify({ wins: p.data.wins, losses: p.data.losses, frames: p.data.frameScoreText }));
+  }
+  p.goSession({ currentTarget: { dataset: { id: s.s.id } } });
+});
+check('session-share 生成分享标题与路径', () => {
+  const wx = makeWx(); const s = seed(wx); const p = loadPage('session-share', wx);
+  p.onLoad.call(p, { id: s.s.id });
+  const share = p.onShareAppMessage();
+  if (share.path.indexOf('shared=1') < 0 || share.title.indexOf('2 : 1') < 0 || p.data.games.length !== 3) {
+    throw new Error('分享战绩内容异常: ' + JSON.stringify(share));
+  }
+  if (!p.data.emojiA || !p.data.emojiB || p.data.emojiA === p.data.emojiB) throw new Error('本场没有生成两个不同的随机 Emoji');
+  const params = {};
+  share.path.split('?')[1].split('&').forEach(function (part) {
+    const pair = part.split('=');
+    params[pair[0]] = decodeURIComponent(pair.slice(1).join('='));
+  });
+  const recipient = loadPage('session-share', makeWx());
+  recipient.onLoad.call(recipient, params);
+  if (recipient.data.scoreA !== 2 || recipient.data.scoreB !== 1 || recipient.data.games.length !== 3 || recipient.data.emojiA !== p.data.emojiA) {
+    throw new Error('接收方未能仅凭分享链接还原比分、Emoji 和逐局战况');
+  }
+});
 check('stats.changeRange 回调', () => {
   const wx = makeWx(); const p = loadPage('stats', wx); seed(wx);
   if (p.onShow) p.onShow.call(p);
@@ -146,7 +175,12 @@ console.log('\n=== 4. 关键业务交互 ===');
 check('计分：记录/改判/删除/撤销', () => {
   const wx = makeWx(); const p = loadPage('score', wx); const s = seed(wx);
   p.onLoad.call(p, { id: s.s.id });
+  const lastStoredGame = s.store.getSession(s.s.id).games.slice(-1)[0];
+  if (!lastStoredGame.createdAt) throw new Error('对局缺少记分时间');
+  const lastDisplayedGame = p.data.games[p.data.games.length - 1];
+  if (!lastDisplayedGame.timeText || !lastDisplayedGame.elapsedText) throw new Error('逐局记录未显示时间和耗时');
   p.recordWin({ currentTarget: { dataset: { id: s.a.id } } });
+  if (!p.data.games[p.data.games.length - 1].timeText) throw new Error('新增对局未显示记分时间');
   const gameId = p.data.games[0].id;
   p.toggleEdit({ currentTarget: { dataset: { id: gameId } } });
   p.reassignGame({ currentTarget: { dataset: { id: gameId } } });
@@ -195,6 +229,20 @@ check('场次详情：标记结清', () => {
   const sess = s.store.getSession(s.s.id);
   if (!sess.bill.splits.find(x => x.playerId === other.playerId).settled) throw new Error('结清状态未写入');
 });
+check('场次详情：对调双方保留历史对局和账单归属', () => {
+  const wx = makeWx(); const p = loadPage('session-detail', wx); const s = seed(wx);
+  s.store.saveBill(s.s.id, { tableFee: 75, durationHours: 2, items: [], payerId: s.a.id });
+  const before = s.store.getSession(s.s.id);
+  const originalGames = before.games.map(game => game.winnerId);
+  const originalSplits = before.bill.splits.map(split => split.playerId);
+  p.onLoad.call(p, { id: s.s.id });
+  p.swapPlayers();
+  const after = s.store.getSession(s.s.id);
+  if (after.playerAId !== s.b.id || after.playerBId !== s.a.id) throw new Error('双方身份未对调');
+  if (after.games.map(game => game.winnerId).join(',') !== originalGames.join(',')) throw new Error('历史胜者被修改');
+  if (after.bill.payerId !== s.a.id || after.bill.splits.map(split => split.playerId).join(',') !== originalSplits.join(',')) throw new Error('账单归属被修改');
+  if (p.data.aName !== '老王' || p.data.bName !== '我') throw new Error('详情未刷新');
+});
 check('场次详情：删除场次', () => {
   const wx = makeWx(); const p = loadPage('session-detail', wx); const s = seed(wx);
   p.onLoad.call(p, { id: s.s.id });
@@ -239,6 +287,8 @@ check('我的：主题切换', () => {
 check('新建场次：添加球友/球厅并提交', () => {
   const wx = makeWx(); const p = loadPage('session-new', wx); seed(wx);
   p.onLoad.call(p, {});
+  if (!/^\d{2}:\d{2}$/.test(p.data.startTime) || !/^\d{2}:\d{2}$/.test(p.data.endTime)) throw new Error('默认时间格式错误');
+  if (p.data.startTime === p.data.endTime || p.data.durationText.indexOf('时长 1 小时') !== 0) throw new Error('默认时长不是 1 小时');
   p.openPlayerModal({ currentTarget: { dataset: { target: 'B' } } });
   p.setData({ newPlayerName: '小张' });
   p.confirmPlayer();
