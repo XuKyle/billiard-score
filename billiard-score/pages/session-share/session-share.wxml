@@ -1,0 +1,35 @@
+<view class="page theme-{{theme}} share-page" wx:if="{{session}}">
+  <view class="share-card">
+    <view class="share-kicker">BILLIARD · MATCH RESULT</view>
+    <view class="share-result">{{resultText}}</view>
+    <view class="share-matchup">
+      <view class="share-player">
+        <text class="player-emoji">{{emojiA}}</text>
+        <text class="share-name">{{aName}}</text>
+        <text class="share-score">{{scoreA}}</text>
+      </view>
+      <text class="share-colon">:</text>
+      <view class="share-player">
+        <text class="player-emoji">{{emojiB}}</text>
+        <text class="share-name">{{bName}}</text>
+        <text class="share-score">{{scoreB}}</text>
+      </view>
+    </view>
+    <view class="share-meta">{{dateText}} · {{venueName}}{{tableNoText}}</view>
+    <view class="share-divider"></view>
+    <view class="round-heading">
+      <text class="round-title">逐局战况</text>
+      <text class="round-caption">从左到右 · 每局赢家</text>
+    </view>
+    <view wx:if="{{hasGames}}" class="round-list">
+      <view wx:for="{{games}}" wx:key="seq" class="round-item">
+        <text class="round-index">{{item.seq < 10 ? '0' : ''}}{{item.seq}}</text>
+        <text class="round-emoji">{{item.winnerEmoji}}</text>
+      </view>
+    </view>
+    <view wx:else class="share-empty">尚无逐局记录</view>
+    <view class="share-signature">台球记分 · 每一局都算数</view>
+  </view>
+  <button class="btn-accent btn-block share-button" open-type="share">分享给球友</button>
+  <view class="share-tip">本场随机 Emoji 代表双方；下方按局次展示赢家。</view>
+</view>

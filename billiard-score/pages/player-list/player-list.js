@@ -46,6 +46,10 @@ theme.define({
     });
   },
 
+  openHistory: function (event) {
+    wx.navigateTo({ url: '/pages/player-history/player-history?id=' + event.currentTarget.dataset.id });
+  },
+
   closeModal: function () {
     this.setData({ showModal: false });
   },

@@ -5,6 +5,8 @@
     "pages/score/score",
     "pages/bill/bill",
     "pages/session-detail/session-detail",
+    "pages/session-share/session-share",
+    "pages/player-history/player-history",
     "pages/history/history",
     "pages/stats/stats",
     "pages/profile/profile",

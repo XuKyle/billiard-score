@@ -434,6 +434,21 @@ function updateSession(id, patch) {
   return result.error ? result : { data: data.sessions[index], error: null };
 }
 
+function swapSessionPlayers(id) {
+  const data = loadData();
+  const session = data.sessions.find(function (item) { return item.id === id; });
+  if (!session) return { data: null, error: 'NOT_FOUND_OR_FORBIDDEN' };
+  if (!session.playerAId || !session.playerBId || session.playerAId === session.playerBId) {
+    return { data: null, error: 'INVALID_PAYLOAD' };
+  }
+  const playerAId = session.playerAId;
+  session.playerAId = session.playerBId;
+  session.playerBId = playerAId;
+  session.updatedAt = Date.now();
+  const result = saveData(data);
+  return result.error ? result : { data: session, error: null };
+}
+
 function deleteSession(id) {
   const data = loadData();
   const next = data.sessions.filter(function (item) { return item.id !== id; });
@@ -761,6 +776,7 @@ module.exports = {
   createSession: createSession,
   getSession: getSession,
   updateSession: updateSession,
+  swapSessionPlayers: swapSessionPlayers,
   deleteSession: deleteSession,
   addGame: addGame,
   updateGame: updateGame,

@@ -17,6 +17,10 @@
     </view>
     <view class="card-subtitle">{{aName}}（我） vs {{bName}} · 胜方：{{winnerName}}</view>
 
+    <button class="btn-accent btn-block small-button" bindtap="shareResult">分享比赛结果</button>
+
+    <button class="btn-ghost btn-block small-button" bindtap="swapPlayers">对调我和对手</button>
+
     <view class="divider"></view>
 
     <view wx:for="{{games}}" wx:key="id" class="row between game-row">

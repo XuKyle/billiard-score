@@ -21,6 +21,7 @@
         <text class="small {{item.balanceText === '已结清' ? 'muted' : 'primary'}}">{{item.balanceText}}</text>
       </view>
       <view class="column actions">
+        <button class="btn-secondary tiny-button" data-id="{{item.id}}" bindtap="openHistory">交手记录</button>
         <button class="btn-ghost tiny-button" data-id="{{item.id}}" bindtap="openEdit">编辑</button>
         <button class="btn-danger tiny-button" data-id="{{item.id}}" data-name="{{item.name}}" bindtap="remove">删除</button>
       </view>

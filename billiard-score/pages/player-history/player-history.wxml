@@ -1,0 +1,46 @@
+<view class="page theme-{{theme}}">
+  <view class="card opponent-heading">
+    <view class="opponent-avatar">{{playerName.slice(0, 1)}}</view>
+    <view class="opponent-info">
+      <text class="card-title">{{playerName}}</text>
+      <text wx:if="{{playerNote}}" class="card-subtitle">{{playerNote}}</text>
+      <text wx:else class="card-subtitle">对手交手统计</text>
+    </view>
+  </view>
+
+  <view class="card summary-card">
+    <view class="summary-top">
+      <view>
+        <text class="summary-kicker">交手战绩</text>
+        <text class="match-count">{{totalSessions}} 场</text>
+      </view>
+      <view class="win-rate">
+        <text class="win-rate-value">{{winRate}}%</text>
+        <text class="win-rate-label">胜率</text>
+      </view>
+    </view>
+    <view class="record-line">
+      <view class="record-stat"><text class="record-number win-number">{{wins}}</text><text class="record-label">胜</text></view>
+      <view class="record-stat"><text class="record-number">{{draws}}</text><text class="record-label">平</text></view>
+      <view class="record-stat"><text class="record-number loss-number">{{losses}}</text><text class="record-label">负</text></view>
+    </view>
+    <view class="frame-line"><text>总局分</text><text class="frame-score">{{frameScoreText}}</text></view>
+  </view>
+
+  <view class="row between history-heading">
+    <text class="section-title">近期交手</text>
+    <text class="muted small">{{sessions.length}} 场</text>
+  </view>
+  <view wx:if="{{!hasSessions}}" class="empty">还没有与 {{playerName}} 的场次记录。</view>
+  <view wx:for="{{sessions}}" wx:key="id" class="card encounter-card" bindtap="goSession" data-id="{{item.id}}">
+    <view class="encounter-main">
+      <text class="encounter-date">{{item.dateText}}</text>
+      <text class="encounter-venue">{{item.venue}} · 对手 {{item.opponentName}}</text>
+      <text class="encounter-fee">{{item.amountText}}</text>
+    </view>
+    <view class="encounter-result">
+      <text class="{{item.resultClass}}">{{item.resultText}}</text>
+      <text class="encounter-score">{{item.scoreText}}</text>
+    </view>
+  </view>
+</view>

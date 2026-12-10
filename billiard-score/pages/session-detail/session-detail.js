@@ -91,6 +91,28 @@ theme.define({
     wx.navigateTo({ url: '/pages/bill/bill?id=' + this.data.sessionId });
   },
 
+  shareResult: function () {
+    wx.navigateTo({ url: '/pages/session-share/session-share?id=' + this.data.sessionId });
+  },
+
+  swapPlayers: function () {
+    const that = this;
+    ui.confirm({
+      title: '对调双方',
+      content: '将把「我」和对手的位置互换。历史每局胜者、付款人和分摊仍归属原球友，确定继续吗？',
+      confirmText: '确认对调',
+      confirmColor: '#287a5b'
+    }, function () {
+      const result = store.swapSessionPlayers(that.data.sessionId);
+      if (result.error) {
+        wx.showToast({ title: '对调失败', icon: 'none' });
+        return;
+      }
+      that.refresh();
+      wx.showToast({ title: '已对调双方', icon: 'success' });
+    });
+  },
+
   deleteSession: function () {
     const that = this;
     ui.confirm({

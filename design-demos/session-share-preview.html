@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>比赛战绩分享页预览</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:#071510;color:#f3f7f4;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;display:flex;justify-content:center;padding:24px 12px}.phone{width:375px;height:812px;overflow:hidden;border:8px solid #17231d;border-radius:42px;background:#0b1f1a;box-shadow:0 24px 70px #0009,0 0 0 1px #54635a}.screen{height:100%;position:relative;overflow:hidden;background:#0b1f1a}.status{height:44px;padding:12px 25px 0;display:flex;justify-content:space-between;font-size:14px;font-weight:650}.nav{height:44px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid #ffffff12;font-size:17px}.capsule{position:absolute;z-index:2;right:7px;top:48px;width:87px;height:32px;border:1px solid #ffffff55;border-radius:18px;background:#ffffff18;display:flex;align-items:center;justify-content:space-evenly;font-size:17px}.content{height:calc(100% - 88px);overflow:auto;padding:22px 18px 26px}.share-card{overflow:hidden;padding:28px 22px 22px;border:1px solid #2a6b54;border-radius:20px;background:linear-gradient(155deg,#1b4638,#12352c 58%,#0b1f1a);box-shadow:0 18px 44px #0007}.kicker{color:#6ee7b7;font-size:10px;letter-spacing:1.5px;text-align:center}.result{margin-top:17px;color:#f5c86a;font-size:13px;font-weight:650;text-align:center}.matchup{display:flex;align-items:center;justify-content:center;margin-top:9px}.player{display:flex;min-width:0;flex:1;flex-direction:column;align-items:center}.name{overflow:hidden;max-width:100%;color:#fff;font-size:14px;text-overflow:ellipsis;white-space:nowrap}.score{margin-top:3px;color:#f5c86a;font:700 56px/1.1 ui-monospace,SFMono-Regular,Menlo,monospace;text-shadow:0 0 14px #34d39944}.colon{padding:20px 8px 0;color:#a7c4b6;font:26px ui-monospace,monospace}.meta{margin-top:9px;color:#a7c4b6;font-size:11px;text-align:center}.divider{height:1px;margin:20px 0 14px;background:#1f5745}.round-title{color:#fff;font-size:13px;font-weight:600}.round-list{display:grid;grid-template-columns:1fr 1fr;gap:2px 6px;margin-top:8px}.round{display:flex;align-items:center;padding:7px 3px}.round-num{width:25px;color:#a7c4b6;font:11px ui-monospace,monospace}.winner{font-size:12px}.a{color:#6ee7b7}.b{color:#f5c86a}.signature{padding-top:17px;margin-top:14px;border-top:1px dashed #1f5745;color:#a7c4b6;font-size:10px;letter-spacing:.5px;text-align:center}.share-button{width:100%;height:46px;margin-top:20px;border:0;border-radius:12px;background:#34d399;color:#092117;font-size:14px;font-weight:700;box-shadow:0 6px 18px #34d39924}.tip{padding:12px 8px;color:#a7c4b6;font-size:11px;text-align:center}.toast{position:absolute;left:50%;bottom:42px;transform:translateX(-50%);padding:10px 15px;border:1px solid #ffffff22;border-radius:20px;background:#14251c;color:#fff;font-size:12px;opacity:0;transition:opacity .18s;white-space:nowrap}.toast.show{opacity:1}
+  </style>
+</head>
+<body>
+  <main class="phone"><div class="screen">
+    <div class="status"><span>9:41</span><span>▮▮▮　◉　▰</span></div>
+    <div class="nav">比赛战绩</div><div class="capsule"><span>•••</span><i>◉</i></div>
+    <div class="content">
+      <section class="share-card">
+        <div class="kicker">BILLIARD · MATCH RESULT</div>
+        <div class="result">我 获胜</div>
+        <div class="matchup">
+          <div class="player"><span class="name">我</span><span class="score">2</span></div>
+          <span class="colon">:</span>
+          <div class="player"><span class="name">老王</span><span class="score">1</span></div>
+        </div>
+        <div class="meta">2026-12-06 · 19:00 · 星牌球厅 · 8号桌</div>
+        <div class="divider"></div>
+        <div class="round-title">逐局战况</div>
+        <div class="round-list">
+          <div class="round"><span class="round-num">01</span><span class="winner a">我 胜</span></div>
+          <div class="round"><span class="round-num">02</span><span class="winner b">老王 胜</span></div>
+          <div class="round"><span class="round-num">03</span><span class="winner a">我 胜</span></div>
+        </div>
+        <div class="signature">台球记分 · 每一局都算数</div>
+      </section>
+      <button class="share-button" onclick="showToast()">分享给球友</button>
+      <div class="tip">分享后，对方可打开小程序查看这张战绩卡</div>
+    </div>
+    <div class="toast" id="toast">这里会调起微信原生分享面板</div>
+  </div></main>
+  <script>function showToast(){const el=document.getElementById('toast');el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1800)}</script>
+</body>
+</html>
