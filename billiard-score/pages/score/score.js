@@ -1,6 +1,22 @@
 const theme = require('../../utils/theme.js');
 const store = require('../../utils/store.js');
 
+function formatGameTime(timestamp) {
+  if (!timestamp || !isFinite(Number(timestamp))) return '';
+  const date = new Date(Number(timestamp));
+  return store.pad2(date.getHours()) + ':' + store.pad2(date.getMinutes());
+}
+
+function formatGameDuration(milliseconds) {
+  const minutes = Math.round(milliseconds / 60000);
+  if (minutes <= 0) return '<1分';
+  const hours = Math.floor(minutes / 60);
+  const remainder = minutes % 60;
+  if (hours && remainder) return hours + '小时' + store.pad2(remainder) + '分';
+  if (hours) return hours + '小时';
+  return minutes + '分';
+}
+
 theme.define({
   data: {
     sessionId: '',
@@ -28,12 +44,20 @@ theme.define({
     }
     const data = store.loadData();
     const totals = store.getSessionTotals(session);
+    let previousTimestamp = session.createdAt && isFinite(Number(session.createdAt)) ? Number(session.createdAt) : null;
     const games = totals.games.map(function (game) {
+      const timestamp = game.createdAt && isFinite(Number(game.createdAt)) ? Number(game.createdAt) : null;
+      const elapsed = timestamp !== null && previousTimestamp !== null && timestamp >= previousTimestamp
+        ? formatGameDuration(timestamp - previousTimestamp)
+        : '';
+      previousTimestamp = timestamp;
       return {
         id: game.id,
         seq: game.seq,
         winnerName: store.playerName(data, game.winnerId),
-        loserName: store.playerName(data, game.loserId)
+        loserName: store.playerName(data, game.loserId),
+        timeText: formatGameTime(timestamp),
+        elapsedText: elapsed
       };
     });
     this.setData({

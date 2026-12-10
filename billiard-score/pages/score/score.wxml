@@ -1,29 +1,33 @@
 <view class="page theme-{{theme}}" wx:if="{{session}}">
   <view class="card score-card">
-    <view class="row between">
-      <text class="eyebrow eyebrow-light">LIVE SCORE</text>
-      <text class="small score-meta">共 {{games.length}} 局</text>
+    <view class="row between board-meta">
+      <text class="live-label">正在计分</text>
+      <text class="small score-meta">{{session.startTime}} 开始 · 共 {{games.length}} 局</text>
     </view>
-    <view class="card-title score-title">当前比分</view>
-    <view class="score-line">
-      <view class="player-block" bindtap="recordWin" data-id="{{session.playerAId}}">
-        <text class="player-name">{{playerAName}}（我）</text>
-        <text class="big-score">{{scoreA}}</text>
-        <text class="tap-hint">点击记一局胜利</text>
+    <view class="scoreboard">
+      <view class="board-heading">
+        <text>8 BALL · MATCH SCORE</text>
+        <text>实时比分</text>
       </view>
-      <view class="score-separator">:</view>
-      <view class="player-block" bindtap="recordWin" data-id="{{session.playerBId}}">
-        <text class="player-name">{{playerBName}}</text>
-        <text class="big-score">{{scoreB}}</text>
-        <text class="tap-hint">点击记一局胜利</text>
+      <view class="score-line">
+        <view class="player-block" bindtap="recordWin" data-id="{{session.playerAId}}">
+          <text class="player-name">{{playerAName}}<text class="player-role">我</text></text>
+          <view class="digit-window"><text class="big-score">{{scoreA}}</text></view>
+        </view>
+        <view class="score-separator">:</view>
+        <view class="player-block" bindtap="recordWin" data-id="{{session.playerBId}}">
+          <text class="player-name">{{playerBName}}<text class="player-role">对手</text></text>
+          <view class="digit-window"><text class="big-score">{{scoreB}}</text></view>
+        </view>
       </view>
+      <view class="tap-hint">点击对应比分，直接记下该方胜局</view>
     </view>
   </view>
 
   <view class="card">
     <view class="row between">
       <text class="card-title">逐局记录</text>
-      <text class="muted small">共 {{games.length}} 局</text>
+      <text class="muted small">局次 · 胜者 · 时间 · 耗时</text>
     </view>
 
     <view wx:if="{{games.length === 0}}" class="empty">
@@ -33,8 +37,9 @@
     <view wx:for="{{games}}" wx:key="id" class="game-item">
       <view class="game-row" bindtap="toggleEdit" data-id="{{item.id}}">
         <text class="game-seq">第{{item.seq}}局</text>
-        <text class="game-winner">{{item.winnerName}} 胜</text>
-        <text class="game-loser">负：{{item.loserName}}</text>
+        <text class="game-winner">{{item.winnerName}}胜</text>
+        <text class="game-time">{{item.timeText || '--:--'}}</text>
+        <text class="game-duration">{{item.elapsedText || '--'}}</text>
         <text class="arrow">{{editingGameId === item.id ? '⌃' : '›'}}</text>
       </view>
       <view wx:if="{{editingGameId === item.id}}" class="game-actions">

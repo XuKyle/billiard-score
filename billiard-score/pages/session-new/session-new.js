@@ -1,17 +1,32 @@
 const theme = require('../../utils/theme.js');
 const store = require('../../utils/store.js');
 
-function formatToday() {
+const defaultTimes = getDefaultTimes();
+
+function formatDate(date) {
+  return date.getFullYear() + '-' + store.pad2(date.getMonth() + 1) + '-' + store.pad2(date.getDate());
+}
+
+function formatTime(date) {
+  return store.pad2(date.getHours()) + ':' + store.pad2(date.getMinutes());
+}
+
+function getDefaultTimes() {
   const now = new Date();
-  return now.getFullYear() + '-' + store.pad2(now.getMonth() + 1) + '-' + store.pad2(now.getDate());
+  const end = new Date(now.getTime() + 60 * 60 * 1000);
+  return {
+    date: formatDate(now),
+    startTime: formatTime(now),
+    endTime: formatTime(end)
+  };
 }
 
 theme.define({
   data: {
-    date: formatToday(),
-    startTime: '19:00',
-    endTime: '21:00',
-    durationText: '时长 2 小时，按 2 小时计费',
+    date: defaultTimes.date,
+    startTime: defaultTimes.startTime,
+    endTime: defaultTimes.endTime,
+    durationText: '时长 1 小时，按 1 小时计费',
     durationAbnormal: false,
     tableNo: '',
     note: '',
@@ -34,8 +49,12 @@ theme.define({
   },
 
   onLoad: function () {
+    const defaults = getDefaultTimes();
     const data = store.loadData();
-    this.applyData(data, true);
+    const that = this;
+    this.setData(defaults, function () {
+      that.applyData(data, true);
+    });
   },
 
   applyData: function (data, resetIndexes) {
