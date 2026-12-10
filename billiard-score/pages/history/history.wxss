@@ -23,21 +23,88 @@
 }
 
 .calendar-card {
-  padding: 28rpx;
+  padding: 24rpx 24rpx 20rpx;
 }
 
-.month-bar {
-  margin-bottom: 22rpx;
+.month-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4rpx 2rpx 20rpx;
+}
+
+.month-labels {
+  display: flex;
+  align-items: baseline;
+  gap: 16rpx;
+}
+
+.month-label {
+  color: var(--text-strong);
+  font-size: 58rpx;
+  font-weight: 700;
+  letter-spacing: -2rpx;
+  line-height: 1.1;
+}
+
+.year-label {
+  color: var(--text-muted);
+  font-size: 24rpx;
 }
 
 .month-button {
-  width: 72rpx;
-  height: 72rpx;
+  width: 66rpx;
+  height: 66rpx;
+  margin: 0;
   padding: 0;
-  border-radius: 16rpx;
+  border: 2rpx solid var(--border);
+  border-radius: 18rpx;
   background: var(--bg-card-strong);
   color: var(--text);
-  font-size: 38rpx;
+  font-size: 40rpx;
+}
+
+.month-controls {
+  display: flex;
+  gap: 10rpx;
+}
+
+.month-summary {
+  display: flex;
+  padding: 20rpx 0;
+  margin-bottom: 12rpx;
+  border-top: 2rpx solid var(--border);
+  border-bottom: 2rpx solid var(--border);
+}
+
+.summary-item {
+  flex: 1;
+  min-width: 0;
+}
+
+.summary-item + .summary-item {
+  padding-left: 16rpx;
+  border-left: 2rpx solid var(--border);
+}
+
+.summary-value,
+.summary-label {
+  display: block;
+}
+
+.summary-value {
+  overflow: hidden;
+  color: var(--text-strong);
+  font-size: 29rpx;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.summary-label {
+  margin-top: 6rpx;
+  color: var(--text-muted);
+  font-size: 21rpx;
 }
 
 .week-row {
@@ -46,10 +113,10 @@
 }
 
 .week-day {
-  width: 14.285%;
+  flex: 1;
   text-align: center;
   color: var(--text-muted);
-  font-size: 22rpx;
+  font-size: 21rpx;
 }
 
 .day-grid {
@@ -58,19 +125,19 @@
 }
 
 .day-cell-wrap {
-  width: 14.285%;
-  padding: 5rpx;
+  width: 14.2857%;
+  padding: 3rpx;
   box-sizing: border-box;
 }
 
 .day-cell {
   position: relative;
   display: flex;
-  height: 76rpx;
+  height: 68rpx;
   align-items: center;
   justify-content: center;
   border-radius: 14rpx;
-  font-size: 26rpx;
+  font-size: 25rpx;
   color: var(--text);
 }
 
@@ -85,7 +152,7 @@
 
 .record-dot {
   position: absolute;
-  bottom: 10rpx;
+  bottom: 8rpx;
   width: 8rpx;
   height: 8rpx;
   border-radius: 50%;
@@ -96,9 +163,13 @@
   background: var(--bg-page);
 }
 
-.selected-bar {
-  margin-top: 18rpx;
-  padding-top: 18rpx;
+.month-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 62rpx;
+  margin-top: 10rpx;
+  padding-top: 10rpx;
   border-top: 2rpx solid var(--border);
 }
 

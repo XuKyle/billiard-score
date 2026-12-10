@@ -27,6 +27,11 @@ theme.define({
     year: 0,
     month: 0,
     monthText: '',
+    monthLabel: '',
+    monthSessionCount: 0,
+    monthSpendText: '¥0.00',
+    monthWinRate: 0,
+    monthHasSessions: false,
     weekdays: ['日', '一', '二', '三', '四', '五', '六'],
     calendarDays: [],
     selectedDate: '',
@@ -52,6 +57,12 @@ theme.define({
     const monthSessions = data.sessions.filter(function (session) {
       return session.date.slice(0, 7) === monthPrefix;
     });
+    const monthStats = monthSessions.reduce(function (result, session) {
+      const totals = store.getSessionTotals(session);
+      result.spend += totals.totalAmount;
+      if (totals.winnerId === session.playerAId) result.wins += 1;
+      return result;
+    }, { spend: 0, wins: 0 });
     const filtered = this.data.selectedDate ? monthSessions.filter(function (session) {
       return session.date === this.data.selectedDate;
     }.bind(this)) : monthSessions;
@@ -80,6 +91,11 @@ theme.define({
 
     this.setData({
       monthText: year + '年' + month + '月',
+      monthLabel: month + '月',
+      monthSessionCount: monthSessions.length,
+      monthSpendText: '¥' + monthStats.spend.toFixed(2),
+      monthWinRate: monthSessions.length ? Math.round(monthStats.wins * 100 / monthSessions.length) : 0,
+      monthHasSessions: monthSessions.length > 0,
       calendarDays: calendarDays,
       sessions: buildSessionViews(data, sorted),
       hasRecords: data.sessions.length > 0
@@ -112,6 +128,15 @@ theme.define({
 
   clearDate: function () {
     this.setData({ selectedDate: '' }, bound(this, this.refresh));
+  },
+
+  goToday: function () {
+    const now = new Date();
+    this.setData({
+      year: now.getFullYear(),
+      month: now.getMonth() + 1,
+      selectedDate: ''
+    }, bound(this, this.refresh));
   },
 
   goDetail: function (event) {

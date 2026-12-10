@@ -5,10 +5,30 @@
   </view>
 
   <view wx:if="{{mode === 'calendar'}}" class="card calendar-card">
-    <view class="row between month-bar">
-      <button class="month-button" bindtap="prevMonth">‹</button>
-      <text class="strong">{{monthText}}</text>
-      <button class="month-button" bindtap="nextMonth">›</button>
+    <view class="month-heading">
+      <view class="month-labels">
+        <text class="month-label">{{monthLabel}}</text>
+        <text class="year-label">{{year}} 年</text>
+      </view>
+      <view class="month-controls">
+        <button class="month-button" bindtap="prevMonth">‹</button>
+        <button class="month-button" bindtap="nextMonth">›</button>
+      </view>
+    </view>
+
+    <view class="month-summary">
+      <view class="summary-item">
+        <text class="summary-value">{{monthSessionCount}} 场</text>
+        <text class="summary-label">本月场次</text>
+      </view>
+      <view class="summary-item">
+        <text class="summary-value">{{monthSpendText}}</text>
+        <text class="summary-label">本月台费</text>
+      </view>
+      <view class="summary-item">
+        <text class="summary-value">{{monthWinRate}}%</text>
+        <text class="summary-label">本月胜率</text>
+      </view>
     </view>
 
     <view class="week-row">
@@ -25,14 +45,16 @@
       </view>
     </view>
 
-    <view wx:if="{{selectedDate}}" class="row between selected-bar">
-      <text class="small muted">已筛选：{{selectedDate}}</text>
-      <text class="small primary" bindtap="clearDate">清除筛选</text>
+    <view class="month-footer">
+      <text wx:if="{{selectedDate}}" class="small muted">已选 {{selectedDate}}</text>
+      <text wx:else class="small muted">点选日期查看当天场次</text>
+      <text wx:if="{{selectedDate}}" class="small primary" bindtap="clearDate">清除</text>
+      <text wx:else class="small primary" bindtap="goToday">回到本月</text>
     </view>
   </view>
 
   <view class="row between section-head">
-    <text class="section-title">场次记录</text>
+    <text class="section-title">{{selectedDate ? selectedDate : monthText}} 场次</text>
     <text class="primary small" bindtap="goNew">+ 记一场</text>
   </view>
 
